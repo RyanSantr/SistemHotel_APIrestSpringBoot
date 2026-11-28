@@ -1,262 +1,286 @@
+## Autor
+
+- **Aluno:** Ryan dos Santos
+- **Curso:** Ciência da Computação
+- **Instituição:** UNESPAR
+- **Disciplina:** Programação Orientada a Objetos
+- **Turma:** 2º ano
+- **Período:** 4º bimestre — 2026
+
 # SistemaHotel — API REST
 
-> Trabalho de Programação Orientada a Objetos — 4º bimestre | UNESPAR
+> Trabalho de Programação Orientada a Objetos — 4º Bimestre | UNESPAR
 
-![Java](https://img.shields.io/badge/Java-17%2B-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-planejado-6DB33F)
-![Maven](https://img.shields.io/badge/Maven-planejado-C71A36)
-![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow)
+![Java](https://img.shields.io/badge/Java-21-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F)
+![Maven](https://img.shields.io/badge/Maven-C71A36)
+![API](https://img.shields.io/badge/API-REST-blue)
+![Status](https://img.shields.io/badge/Implementação-Concluída-success)
 
 ## 1. Sobre o projeto
 
-O SistemaHotel é um projeto acadêmico desenvolvido em Java que será adaptado para uma API REST utilizando Spring Boot. O objetivo é reutilizar as entidades das aulas anteriores, implementar o gerenciamento de quartos por HTTP e aplicar os conceitos de orientação a objetos, injeção de dependência, arquitetura em camadas, JSON, Collections, Stream e Predicate.
+O SistemaHotel é um projeto acadêmico desenvolvido em Java
+com Spring Boot, cujo objetivo é implementar uma API REST
+para o gerenciamento de quartos de um hotel.
 
-O projeto original é uma aplicação Java executada pelo console, com armazenamento em memória. Este README registra o estado identificado no ZIP original e funciona como checklist de desenvolvimento da equipe.
+O projeto reutiliza as entidades desenvolvidas anteriormente
+na disciplina de Programação Orientada a Objetos, adaptando
+a aplicação original para uma arquitetura em camadas,
+com comunicação por HTTP e JSON.
 
-**Prazo de entrega:** 30/11/2026, até 23h59 (horário de Brasília).
+Os dados são armazenados em memória utilizando Collections,
+sem a necessidade de um banco de dados nesta etapa.
 
-**Equipe:** individual ou até três integrantes, conforme o enunciado.
+## 2. Tecnologias utilizadas
 
-## 2. Tecnologias
+| Tecnologia | Finalidade |
+| --- | --- |
+| Java 21 | Linguagem de programação |
+| Spring Boot 4.1.3 | Configuração e execução da aplicação |
+| Spring Web MVC | Desenvolvimento da API REST |
+| Maven | Gerenciamento de dependências |
+| Jackson | Conversão entre objetos Java e JSON |
+| Apache Tomcat | Servidor HTTP embutido |
+| Collections | Armazenamento de dados em memória |
+| Stream API | Consulta e filtragem de dados |
+| Predicate | Composição de filtros |
+| Strategy | Estratégias de cálculo de tarifas |
+| IntelliJ IDEA | Ambiente de desenvolvimento |
+| Git e GitHub | Controle de versão |
 
-| Tecnologia | Finalidade | Situação |
-| --- | --- | --- |
-| Java 17+ (projeto original configurado para Java 21) | Linguagem principal | Existente |
-| Collections, Stream, Predicate | Armazenamento e filtragem | Existente |
-| Maven | Gerenciamento de dependências e build | A configurar |
-| Spring Boot / Spring Web | Aplicação e endpoints HTTP | A configurar |
-| Jackson (via Spring Web) | Conversão entre objetos e JSON | A integrar |
-| Git / GitHub | Versionamento e entrega | A conferir |
-| Postman, Bruno, Insomnia ou curl | Testes HTTP | A realizar |
+## 3. Funcionalidades implementadas
 
-> A versão de referência do enunciado é Spring Boot 4.1.2; selecionar uma versão estável compatível com o Java utilizado. O walkthrough solicita armazenamento em `List<Quarto>`, sem banco de dados nesta etapa.
+### CRUD de quartos
 
-## 3. Checklist de desenvolvimento
+- [x] Cadastrar quartos.
+- [x] Listar todos os quartos.
+- [x] Buscar quartos pelo ID.
+- [x] Atualizar informações de um quarto.
+- [x] Excluir quartos.
+- [x] Gerar identificadores automaticamente.
+- [x] Retornar respostas em formato JSON.
 
-Legenda: `[x]` indica código identificado no ZIP; `[ ]` indica pendência ou item ainda não verificado. Marcar testes como concluídos somente após executá-los.
+### Consultas e filtros
 
-### Etapa 1 — Reaproveitamento do código existente
+- [x] Filtrar quartos por tipo.
+- [x] Consultar quartos disponíveis.
+- [x] Filtrar quartos pelo valor máximo da diária.
+- [x] Filtrar quartos pela disponibilidade.
+- [x] Combinar filtros utilizando Stream e Predicate.
 
-- [x] Classe `Quarto` com número, valor da diária, tipo e disponibilidade.
-- [x] Classe `Hotel` com lista de quartos e reservas.
-- [x] Classes `Hospede` e `Reserva`.
-- [x] Enum `Tipo` (`SIMPLES`, `DUPLO`, `SUITE`, `COBERTURA`, `SUPER_PREMIUM`).
-- [x] Enum `Disponibilidade` (`DISPONIVEL`, `OCUPADO`, `MANUTENCAO`).
-- [x] Enums `FormaPagamento`, `StatusReserva` e `TipoHospede`.
-- [x] Comparadores de quartos por número e preço.
-- [x] `FiltroPorDisponibilidade` utilizando `Predicate<Quarto>`.
-- [x] Método `Hotel.filtrar()` utilizando Stream e Predicate.
-- [x] Exemplo de filtro combinado por tipo e diária na classe `Main`.
-- [ ] Adaptar as classes existentes à estrutura do Spring Boot.
+### Design Pattern Strategy
 
-### Etapa 2 — Configuração do Spring Boot
+- [x] Interface para cálculo de preços.
+- [x] Estratégia de tarifa normal.
+- [x] Estratégia de tarifa promocional.
+- [x] Seleção da estratégia por parâmetro HTTP.
+- [x] Validação da quantidade de dias.
+- [x] Tratamento de quartos inexistentes.
 
-- [ ] Gerar ou configurar projeto Maven pelo [Spring Initializr](https://start.spring.io/).
-- [ ] Configurar `pom.xml`, Java 17 ou superior e dependência Spring Web.
-- [ ] Configurar Group `br.edu.unespar`, Artifact `hotel-api` e empacotamento JAR, conforme o roteiro.
-- [ ] Migrar os arquivos para `src/main/java/br/edu/unespar/hotel/`.
-- [ ] Revisar o `module-info.java` original (removê-lo se a migração utilizar classpath convencional).
-- [ ] Criar `HotelApiApplication` com `@SpringBootApplication`.
-- [ ] Criar `src/main/resources/application.properties`.
-- [ ] Inicializar a aplicação na porta 8080.
-- [ ] Criar `TesteController` e testar `GET /teste`.
-- [ ] Implementar o exemplo `GET /quarto` para verificar a serialização JSON.
+### Recursos do Spring Boot
 
-### Etapa 3 — Model e Service
+- [x] Injeção de dependência pelo construtor.
+- [x] Inversão de Controle (IoC).
+- [x] Gerenciamento de Beans.
+- [x] Auto-configuração.
+- [x] Servidor HTTP embutido.
+- [x] Serialização e desserialização JSON.
+- [x] Tratamento de respostas HTTP com ResponseEntity.
 
-- [ ] Adicionar o atributo `Long id` à classe `Quarto`.
-- [ ] Adicionar construtor sem argumentos e adaptar os construtores existentes.
-- [ ] Adicionar `getId()`, `setId()`, `setTipo()` e `setDisponibilidade()`.
-- [ ] Preservar os tipos de quarto e a disponibilidade existentes.
-- [ ] Criar `QuartoService` com `@Service`.
-- [ ] Organizar o armazenamento em memória utilizando `List<Quarto>` (reaproveitar a coleção de `Hotel` ou centralizá-la no service, sem duplicar o estado).
-- [ ] Gerar IDs únicos para os quartos cadastrados.
-- [ ] Inicializar quartos de exemplo.
-- [ ] Implementar `listar()`.
-- [ ] Implementar `buscarPorId(Long id)`.
-- [ ] Implementar `adicionar(Quarto quarto)`.
-- [ ] Implementar `atualizar(Long id, Quarto novosDados)`.
-- [ ] Implementar `remover(Long id)`.
-- [ ] Implementar `buscarPorTipo(Tipo tipo)` utilizando Stream e Lambda/Predicate.
+## 4. Arquitetura do sistema
 
-### Etapa 4 — Controller e CRUD obrigatório
-
-- [ ] Criar `QuartoController` com `@RestController`.
-- [ ] Definir `@RequestMapping("/quartos")`.
-- [ ] Injetar `QuartoService` pelo construtor, sem instanciá-lo com `new`.
-- [ ] Implementar `GET /quartos` — listar quartos.
-- [ ] Implementar `GET /quartos/{id}` — buscar por ID.
-- [ ] Implementar `POST /quartos` — cadastrar quarto com `@RequestBody`.
-- [ ] Implementar `PUT /quartos/{id}` — atualizar quarto.
-- [ ] Implementar `DELETE /quartos/{id}` — excluir quarto.
-- [ ] Implementar `GET /quartos/tipo?tipo=DUPLO` — filtro com `@RequestParam`.
-- [ ] Conferir que as regras de negócio estão no Service, não no Controller.
-
-> Os cinco endpoints do CRUD e pelo menos um endpoint de consulta/filtro constituem o mínimo exigido para a entrega prática.
-
-### Etapa 5 — Validação e respostas HTTP (melhorias recomendadas)
-
-- [ ] Validar número de quarto positivo, diária positiva e campos obrigatórios.
-- [ ] Verificar duplicidade de número de quarto.
-- [ ] Retornar `200 OK` em consultas e atualizações bem-sucedidas.
-- [ ] Retornar `201 Created` no cadastro.
-- [ ] Retornar `204 No Content` na exclusão bem-sucedida.
-- [ ] Retornar `400 Bad Request` para entradas inválidas.
-- [ ] Retornar `404 Not Found` para IDs inexistentes.
-- [ ] Tratar falhas inesperadas adequadamente (`500 Internal Server Error`).
-
-### Etapa 6 — Desafios do enunciado
-
-Os itens abaixo são apresentados como desafios, além dos requisitos mínimos de entrega.
-
-#### 6.1 — Disponibilidade
-
-- [x] Enum `Disponibilidade` criado.
-- [x] Atributo `disponibilidade` existente em `Quarto`.
-- [x] Filtro de disponibilidade implementado como Predicate no projeto original.
-- [ ] Integrar o filtro ao `QuartoService`.
-- [ ] Criar `GET /quartos/disponiveis`.
-- [ ] Testar retorno exclusivo de quartos disponíveis.
-
-#### 6.2 — Filtros combinados
-
-- [x] Base de filtragem com Stream e Predicate existente em `Hotel`.
-- [ ] Implementar `GET /quartos/consulta`.
-- [ ] Aceitar parâmetro opcional `tipo`.
-- [ ] Aceitar parâmetro opcional `valorMaximo`.
-- [ ] Aceitar parâmetro opcional `disponibilidade`.
-- [ ] Combinar os critérios com `Predicate` e `Stream`.
-- [ ] Testar filtros isolados, combinados e sem parâmetros.
-
-#### 6.3 — Design Pattern Strategy
-
-- [ ] Criar interface `EstrategiaPreco`.
-- [ ] Implementar `PrecoNormal`.
-- [ ] Implementar `PrecoPromocional`.
-- [ ] Definir como a estratégia será selecionada pelo parâmetro `tipoTarifa`.
-- [ ] Definir a regra de desconto promocional (o enunciado não fixa um percentual).
-- [ ] Criar `GET /quartos/{id}/preco` com `dias` e `tipoTarifa`.
-- [ ] Testar tarifa normal e promocional, dias inválidos e IDs inexistentes.
-
-### Etapa 7 — Testes da API
-
-- [ ] Compilar o projeto sem erros.
-- [ ] Iniciar o servidor Spring Boot.
-- [ ] Testar `GET /teste` e `GET /quarto`.
-- [ ] Testar listagem e busca por ID.
-- [ ] Cadastrar um quarto via POST e conferir seu ID na resposta.
-- [ ] Atualizar o quarto criado via PUT e confirmar com GET.
-- [ ] Excluir o quarto via DELETE e verificar sua ausência.
-- [ ] Testar filtro por tipo.
-- [ ] Testar entradas inválidas e IDs inexistentes.
-- [ ] Testar os endpoints dos desafios que forem implementados.
-- [ ] Executar os testes automatizados, caso sejam adicionados.
-
-### Etapa 8 — Parte teórica (documento separado)
-
-A conclusão do relatório não pôde ser verificada no ZIP enviado. Marcar os itens conforme a revisão do documento da equipe.
-
-- [ ] Spring Framework: problema resolvido, IoC, DI e Beans.
-- [ ] Spring Boot: diferença para Spring, starters, auto-configuração, servidor embutido e aplicações standalone.
-- [ ] API e REST: recursos, endpoints, requisições, respostas, HTTP e JSON.
-- [ ] Métodos HTTP e relação com CRUD.
-- [ ] Status HTTP 200, 201, 204, 400, 404 e 500, com exemplos do SistemaHotel.
-- [ ] JSON e biblioteca Jackson.
-- [ ] Explicar as 11 anotações solicitadas: `@SpringBootApplication`, `@RestController`, `@RequestMapping`, `@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping`, `@PathVariable`, `@RequestParam`, `@RequestBody`, `@Service`.
-- [ ] Tabela com responsabilidades de Controller, Service e Repository.
-- [ ] Diferenciar IoC e DI e explicar a injeção de `QuartoService`.
-- [ ] Explicar por que não é necessário instalar Tomcat manualmente.
-- [ ] Explicar auto-configuração e identificar pelo menos duas configurações automáticas no projeto.
-- [ ] Revisar e finalizar o documento com as respostas.
-
-### Etapa 9 — Entrega
-
-- [ ] Atualizar este README com o estado final e os integrantes.
-- [ ] Adicionar `.gitignore` para arquivos compilados e configurações locais desnecessárias (`bin/`, `target/`, etc.).
-- [ ] Confirmar que o código atualizado está no GitHub.
-- [ ] Conferir se o professor possui acesso ao repositório.
-- [ ] Verificar se o repositório pode ser clonado e executado.
-- [ ] Finalizar o documento teórico.
-- [ ] Enviar o documento e o link do repositório conforme as instruções do [Google Forms](https://forms.gle/cACBL5SdjMiy85Fz8).
-- [ ] Confirmar o envio até 30/11/2026, às 23h59.
-
-## 4. Arquitetura planejada
+O projeto utiliza uma arquitetura em camadas, separando
+o recebimento das requisições HTTP, as regras de negócio
+e as entidades do domínio.
 
 ```mermaid
 flowchart TD
-    A[Cliente HTTP] -->|HTTP / JSON| B[QuartoController]
+    A[Cliente HTTP] -->|Requisição HTTP / JSON| B[Controller]
     B --> C[QuartoService]
     C --> D[Collection em memória]
     D --> E[Quarto]
+    C --> F[Interface Preco]
+    F --> G[PrecoNormal]
+    F --> H[PrecoPromo]
 ```
 
 | Camada | Responsabilidade |
 | --- | --- |
-| Controller | Receber requisições e retornar respostas HTTP. |
-| Service | Aplicar regras de negócio e operações sobre quartos. |
-| Model | Representar entidades e enums do domínio. |
-| Collection | Armazenar os dados em memória nesta etapa. |
-| Repository | Camada de persistência prevista para uma evolução futura. |
+| Controller | Receber requisições e retornar respostas HTTP |
+| Service | Executar as regras de negócio |
+| Model | Representar entidades e enums |
+| Strategy | Definir estratégias de cálculo de preços |
+| Utils | Disponibilizar filtros e comparadores auxiliares |
+| Collection | Armazenar os quartos em memória |
 
-### Estrutura atual (resumida)
+O QuartoController recebe uma instância de QuartoService
+por meio da injeção de dependência realizada pelo Spring.
 
-```text
-SistemaHotel/
-├── src/
-│   ├── app/Main.java
-│   ├── controller/          # vazio
-│   ├── model/               # entidades e enums
-│   ├── utils/               # comparadores e filtro
-│   ├── view/                # vazio
-│   └── module-info.java
-└── bin/                     # classes compiladas
-```
+Não é necessário criar manualmente uma instância do
+serviço dentro do Controller.
 
-### Estrutura proposta após a migração
+## 5. Estrutura do projeto
+
+Estrutura principal dos arquivos:
 
 ```text
-SistemaHotel/
-├── pom.xml
-├── mvnw
-├── mvnw.cmd
-├── .gitignore
+Sistema_Hotel_integrado/
 ├── README.md
+├── pom.xml
+├── requisicoes.http
 └── src/
-    ├── main/
-    │   ├── java/br/edu/unespar/hotel/
-    │   │   ├── HotelApiApplication.java
-    │   │   ├── controller/
-    │   │   │   ├── TesteController.java
-    │   │   │   └── QuartoController.java
-    │   │   ├── service/QuartoService.java
-    │   │   ├── model/            # entidades e enums existentes
-    │   │   ├── utils/            # filtros e comparadores existentes
-    │   │   └── strategy/         # desafio Strategy
-    │   └── resources/application.properties
-    └── test/java/                # testes, se adicionados
+    └── main/
+        ├── java/br/edu/unespar/hotel/
+        │   ├── HotelApiApplication.java
+        │   ├── app/
+        │   │   └── Main.java
+        │   ├── controller/
+        │   │   ├── QuartoController.java
+        │   │   └── TesteController.java
+        │   ├── service/
+        │   │   └── QuartoService.java
+        │   ├── model/
+        │   │   ├── Quarto.java
+        │   │   ├── Hotel.java
+        │   │   ├── Hospede.java
+        │   │   ├── Reserva.java
+        │   │   ├── Tipo.java
+        │   │   ├── Disponibilidade.java
+        │   │   ├── TiposTarifa.java
+        │   │   ├── TipoHospede.java
+        │   │   ├── FormaPagamento.java
+        │   │   └── StatusReserva.java
+        │   ├── strategy/
+        │   │   ├── Preco.java
+        │   │   ├── PrecoNormal.java
+        │   │   └── PrecoPromo.java
+        │   └── utils/
+        │       ├── ComparadorPorNumero.java
+        │       ├── ComparadorPorPreco.java
+        │       └── FiltroPorDisponibilidade.java
+        └── resources/
+            └── application.properties
 ```
 
-## 5. Endpoints planejados
+## 6. Como executar
 
-URL base: `http://localhost:8080`
+### Pré-requisitos
 
-| Método | Endpoint | Finalidade | Categoria | Status |
-| --- | --- | --- | --- | --- |
-| GET | `/teste` | Verificar inicialização | Walkthrough | Pendente |
-| GET | `/quarto` | Exemplo de resposta JSON | Walkthrough | Pendente |
-| GET | `/quartos` | Listar quartos | Obrigatório | Pendente |
-| GET | `/quartos/{id}` | Buscar quarto | Obrigatório | Pendente |
-| POST | `/quartos` | Cadastrar quarto | Obrigatório | Pendente |
-| PUT | `/quartos/{id}` | Atualizar quarto | Obrigatório | Pendente |
-| DELETE | `/quartos/{id}` | Excluir quarto | Obrigatório | Pendente |
-| GET | `/quartos/tipo?tipo=DUPLO` | Filtrar por tipo | Filtro obrigatório | Pendente |
-| GET | `/quartos/disponiveis` | Listar disponíveis | Desafio | Pendente |
-| GET | `/quartos/consulta` | Combinar filtros | Desafio | Pendente |
-| GET | `/quartos/{id}/preco` | Calcular tarifa | Desafio | Pendente |
+- JDK 21.
+- Apache Maven.
+- Git.
+- Uma IDE Java, como IntelliJ IDEA ou Eclipse (opcional).
 
-### Exemplos de requisições (após implementação)
+### Clonar o repositório
 
-Cadastro: `POST /quartos` — header `Content-Type: application/json`.
+```bash
+git clone https://github.com/RyanSantr/Sistema_Hotel_integrado.git
+cd Sistema_Hotel_integrado
+```
+
+### Compilar o projeto
+
+```bash
+mvn clean compile
+```
+
+### Executar a aplicação
+
+```bash
+mvn spring-boot:run
+```
+
+Também é possível abrir o projeto no IntelliJ IDEA,
+importar as dependências Maven e executar diretamente
+a classe:
+
+```text
+HotelApiApplication.java
+```
+
+O servidor será iniciado no endereço:
+
+```text
+http://localhost:8080
+```
+
+Para verificar o funcionamento:
+
+```http
+GET http://localhost:8080/teste
+```
+
+Resposta esperada:
+
+```text
+SistemaHotel funcionando
+```
+
+## 7. Endpoints da API
+
+### Endpoints iniciais
+
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| GET | `/teste` | Verificar funcionamento da aplicação |
+| GET | `/quarto` | Demonstrar conversão de objeto Java em JSON |
+
+### CRUD
+
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| GET | `/quartos` | Listar todos os quartos |
+| GET | `/quartos/{id}` | Buscar quarto pelo ID |
+| POST | `/quartos` | Cadastrar um quarto |
+| PUT | `/quartos/{id}` | Atualizar um quarto |
+| DELETE | `/quartos/{id}` | Excluir um quarto |
+
+### Consultas e filtros
+
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| GET | `/quartos/tipo?tipo=DUPLO` | Filtrar por tipo |
+| GET | `/quartos/disponiveis` | Listar quartos disponíveis |
+| GET | `/quartos/consulta` | Realizar consultas com filtros opcionais |
+| GET | `/quartos/{id}/preco` | Calcular o valor da hospedagem |
+
+## 8. Exemplos de requisições
+
+### Listar quartos
+
+```http
+GET http://localhost:8080/quartos
+```
+
+Inicialmente, o sistema possui dois quartos cadastrados.
+
+```json
+[
+  {
+    "id": 1,
+    "numero": 101,
+    "valorDiaria": 180.0,
+    "tipo": "SIMPLES",
+    "disponibilidade": "DISPONIVEL"
+  },
+  {
+    "id": 2,
+    "numero": 102,
+    "valorDiaria": 250.0,
+    "tipo": "DUPLO",
+    "disponibilidade": "DISPONIVEL"
+  }
+]
+```
+
+### Cadastrar quarto
+
+```http
+POST http://localhost:8080/quartos
+Content-Type: application/json
+```
+
+Corpo da requisição:
 
 ```json
 {
@@ -267,67 +291,299 @@ Cadastro: `POST /quartos` — header `Content-Type: application/json`.
 }
 ```
 
-Atualização: `PUT /quartos/1` (substituir `1` pelo ID real).
+Status esperado: `201 Created`.
+
+O ID é gerado automaticamente pelo serviço.
+
+### Buscar quarto por ID
+
+```http
+GET http://localhost:8080/quartos/1
+```
+
+Status esperado: `200 OK`.
+
+Caso o quarto não exista: `404 Not Found`.
+
+### Atualizar quarto
+
+```http
+PUT http://localhost:8080/quartos/1
+Content-Type: application/json
+```
 
 ```json
 {
   "numero": 101,
   "valorDiaria": 220.0,
   "tipo": "DUPLO",
-  "disponibilidade": "DISPONIVEL"
+  "disponibilidade": "OCUPADO"
 }
 ```
 
-Consultas previstas:
+Status esperado: `200 OK`.
+
+Caso o quarto não exista: `404 Not Found`.
+
+### Excluir quarto
 
 ```http
-GET /quartos/tipo?tipo=DUPLO
-GET /quartos/disponiveis
-GET /quartos/consulta?tipo=DUPLO&valorMaximo=300&disponibilidade=DISPONIVEL
-GET /quartos/1/preco?dias=5&tipoTarifa=PROMOCIONAL
+DELETE http://localhost:8080/quartos/3
 ```
 
-## 6. Como executar
+Status esperado: `204 No Content`.
 
-### Versão original
+Caso o quarto não exista: `404 Not Found`.
 
-Importar o projeto Java em uma IDE, configurar o JDK 21 (versão indicada no `.classpath`) e executar `br.edu.unespar.hotel.app`. A versão original demonstra a filtragem de quartos no console; ainda não disponibiliza HTTP.
+## 9. Tipos de quarto e disponibilidade
 
-### Versão Spring Boot (após a migração)
+### Tipos de quarto
 
-Na raiz do projeto, onde estará o `pom.xml`:
+| Tipo |
+| --- |
+| SIMPLES |
+| DUPLO |
+| SUITE |
+| COBERTURA |
+| SUPER_PREMIUM |
 
-**Windows (PowerShell)**
+### Disponibilidade
 
-```powershell
-.\mvnw.cmd spring-boot:run
+| Disponibilidade | Descrição |
+| --- | --- |
+| DISPONIVEL | Quarto disponível para utilização |
+| OCUPADO | Quarto ocupado |
+| MANUTENCAO | Quarto em manutenção |
+
+Por padrão, um novo quarto possui disponibilidade
+DISPONIVEL quando esse campo não é informado.
+
+## 10. Desafio 58 — Disponibilidade
+
+O endpoint abaixo retorna somente os quartos que possuem
+disponibilidade igual a DISPONIVEL.
+
+```http
+GET http://localhost:8080/quartos/disponiveis
 ```
 
-**Linux/macOS**
+A filtragem é realizada utilizando Stream API.
 
-```bash
-./mvnw spring-boot:run
+```java
+return quartos.stream()
+        .filter(q -> q.getDisponibilidade() ==
+                Disponibilidade.DISPONIVEL)
+        .toList();
 ```
 
-Se o Maven estiver instalado e o wrapper não estiver disponível, utilizar `mvn spring-boot:run`.
+## 11. Desafio 59 — Filtros combinados
 
-Também será possível executar `HotelApiApplication` diretamente no IntelliJ IDEA ou Eclipse. Depois de implementar os endpoints, acessar `http://localhost:8080/teste` e `http://localhost:8080/quartos`.
+O endpoint de consulta permite utilizar três parâmetros
+opcionais.
 
-## 7. Evoluções futuras (fora do mínimo exigido)
+| Parâmetro | Descrição |
+| --- | --- |
+| tipo | Tipo do quarto |
+| valorMaximo | Valor máximo da diária |
+| disponibilidade | Estado de disponibilidade |
 
-- [ ] Adicionar persistência com Repository e banco de dados (por exemplo, SQLite, com configuração compatível, ou outra opção definida pela equipe).
-- [ ] Implementar CRUD de hóspedes e reservas, se desejado.
-- [ ] Adicionar documentação OpenAPI/Swagger.
+### Filtrar por tipo
 
-> Nesta atividade, os dados são mantidos em memória e são perdidos quando a aplicação é encerrada. As evoluções acima não devem bloquear a entrega do CRUD obrigatório.
+```http
+GET http://localhost:8080/quartos/consulta?tipo=DUPLO
+```
 
-## 8. Referências
+### Filtrar pelo valor máximo
 
-- [Material da disciplina — códigos Java](https://github.com/biazottoj/unespar-2026-1/tree/main/programacao%20orientada%20a%20objetos/codigos)
-- [Spring Initializr](https://start.spring.io/)
+```http
+GET http://localhost:8080/quartos/consulta?valorMaximo=300
+```
+
+### Filtrar por disponibilidade
+
+```http
+GET http://localhost:8080/quartos/consulta?disponibilidade=DISPONIVEL
+```
+
+### Combinar todos os filtros
+
+```http
+GET http://localhost:8080/quartos/consulta?tipo=DUPLO&valorMaximo=300&disponibilidade=DISPONIVEL
+```
+
+Os critérios são combinados utilizando Predicate.and()
+e aplicados à coleção por meio de Stream.filter().
+
+Caso nenhum parâmetro seja informado, todos os quartos
+serão retornados.
+
+Caso nenhum quarto satisfaça os critérios, será retornada
+uma lista JSON vazia.
+
+## 12. Desafio 60 — Design Pattern Strategy
+
+O padrão Strategy foi utilizado para separar diferentes
+formas de calcular o valor de uma hospedagem.
+
+```mermaid
+classDiagram
+    class Preco {
+        <<interface>>
+        +calcular(Quarto quarto, int dias) double
+    }
+
+    class PrecoNormal {
+        +calcular(Quarto quarto, int dias) double
+    }
+
+    class PrecoPromo {
+        +calcular(Quarto quarto, int dias) double
+    }
+
+    Preco <|.. PrecoNormal
+    Preco <|.. PrecoPromo
+    QuartoService --> Preco
+```
+
+### Interface Preco
+
+```java
+public interface Preco {
+
+    double calcular(Quarto quarto, int dias);
+}
+```
+
+### Tarifa normal
+
+```java
+return quarto.getValorDiaria() * dias;
+```
+
+### Tarifa promocional
+
+A tarifa promocional aplica um desconto de 10% sobre
+o valor total da hospedagem.
+
+```java
+return quarto.getValorDiaria() * dias * 0.90;
+```
+
+### Requisições
+
+Tarifa normal:
+
+```http
+GET http://localhost:8080/quartos/1/preco?dias=5&tipoTarifa=NORMAL
+```
+
+Tarifa promocional:
+
+```http
+GET http://localhost:8080/quartos/1/preco?dias=5&tipoTarifa=PROMOCIONAL
+```
+
+Considerando uma diária de R$ 180,00:
+
+| Tarifa | Dias | Valor total |
+| --- | --- | --- |
+| NORMAL | 5 | R$ 900,00 |
+| PROMOCIONAL | 5 | R$ 810,00 |
+
+O serviço também verifica se o quarto existe e se a
+quantidade de dias é maior que zero.
+
+## 13. Status HTTP
+
+| Código | Significado | Aplicação |
+| --- | --- | --- |
+| 200 | OK | Consulta ou atualização bem-sucedida |
+| 201 | Created | Quarto cadastrado |
+| 204 | No Content | Quarto excluído |
+| 400 | Bad Request | Parâmetro inválido ou quantidade de dias inválida |
+| 404 | Not Found | Quarto inexistente |
+| 500 | Internal Server Error | Falha interna inesperada |
+
+Os retornos do CRUD são organizados utilizando
+ResponseEntity.
+
+As exceções relacionadas ao cálculo das tarifas são
+tratadas utilizando ResponseStatusException.
+
+## 14. Testes da API
+
+O projeto possui um arquivo denominado:
+
+```text
+requisicoes.http
+```
+
+Esse arquivo contém requisições para verificar:
+
+- Inicialização da aplicação.
+- Cadastro de quartos.
+- Listagem e busca por ID.
+- Atualização.
+- Exclusão.
+- Filtros por tipo.
+- Disponibilidade.
+- Filtros combinados.
+- Tarifa normal e promocional.
+- Parâmetros inválidos.
+- Quartos inexistentes.
+
+As requisições podem ser executadas utilizando o
+HTTP Client do IntelliJ IDEA ou adaptadas para
+Postman, Insomnia e outras ferramentas HTTP.
+
+Recomenda-se iniciar uma nova execução da aplicação
+e realizar os testes na ordem apresentada no arquivo.
+
+## 15. Armazenamento dos dados
+
+Os quartos são armazenados em uma coleção do tipo:
+
+```java
+private final List<Quarto> quartos = new ArrayList<>();
+```
+
+Não existe persistência em banco de dados nesta versão.
+
+Quando a aplicação é encerrada, os dados cadastrados
+durante sua execução são perdidos. Ao iniciar novamente,
+os quartos de exemplo são recriados.
+
+Essa abordagem segue a proposta do trabalho, que tem
+como objetivo compreender Spring Boot e APIs REST antes
+da introdução de mecanismos de persistência.
+
+## 16. Possíveis evoluções futuras
+
+- Integração com banco de dados.
+- Implementação da camada Repository.
+- Utilização do Spring Data JPA.
+- CRUD de hóspedes e reservas.
+- Validação de dados de entrada.
+- Documentação com Swagger/OpenAPI.
+- Implementação de testes automatizados.
+- Autenticação e autorização.
+
+Essas funcionalidades não fazem parte do escopo
+obrigatório desta atividade.
+
+## 17. Referências
+
 - [Documentação do Spring Boot](https://docs.spring.io/spring-boot/)
+- [Documentação do Spring Framework](https://docs.spring.io/spring-framework/reference/)
+- [Documentação do Java](https://docs.oracle.com/en/java/)
 - [Apache Maven](https://maven.apache.org/)
+- [Spring Initializr](https://start.spring.io/)
+- [Material da disciplina](https://github.com/biazottoj/unespar-2026-1/tree/main/programacao%20orientada%20a%20objetos/codigos)
 
 ---
 
-Projeto acadêmico — Programação Orientada a Objetos, UNESPAR.
+---
+
+Projeto acadêmico desenvolvido individualmente por
+**Ryan dos Santos**, para a disciplina de Programação
+Orientada a Objetos — UNESPAR, 2026.
