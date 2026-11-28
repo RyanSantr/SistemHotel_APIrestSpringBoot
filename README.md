@@ -553,10 +553,6 @@ Quando a aplicação é encerrada, os dados cadastrados
 durante sua execução são perdidos. Ao iniciar novamente,
 os quartos de exemplo são recriados.
 
-Essa abordagem segue a proposta do trabalho, que tem
-como objetivo compreender Spring Boot e APIs REST antes
-da introdução de mecanismos de persistência.
-
 ## 16. Possíveis evoluções futuras
 
 - Integração com banco de dados.
@@ -568,8 +564,7 @@ da introdução de mecanismos de persistência.
 - Implementação de testes automatizados.
 - Autenticação e autorização.
 
-Essas funcionalidades não fazem parte do escopo
-obrigatório desta atividade.
+
 
 ## 17. Referências
 
@@ -584,6 +579,6 @@ obrigatório desta atividade.
 
 ---
 
-Projeto acadêmico desenvolvido individualmente por
+Projeto acadêmico desenvolvido por
 **Ryan dos Santos**, para a disciplina de Programação
-Orientada a Objetos — UNESPAR, 2026.
+Orientada a Objetos  UNESPAR, 2026.
