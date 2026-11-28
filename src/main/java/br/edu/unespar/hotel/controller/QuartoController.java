@@ -5,6 +5,7 @@ import java.util.List;
 import br.edu.unespar.hotel.model.Quarto;
 import br.edu.unespar.hotel.model.Tipo;
 import br.edu.unespar.hotel.service.QuartoService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import br.edu.unespar.hotel.model.Disponibilidade;
 
@@ -40,21 +41,40 @@ public class QuartoController {
 
     //busca por id
     @GetMapping("/{id}")
-    public Quarto obterQuarto(@PathVariable Long id){
-        return service.buscarPorId(id);
+    public ResponseEntity<Quarto> obterQuarto(@PathVariable Long id) {
+
+        Quarto quarto = service.buscarPorId(id);
+
+        if (quarto == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(quarto);
     }
 
     // att 35 feita usando o POST para add o quarto
     @PostMapping
-    public Quarto adicionarQuarto(@RequestBody Quarto quarto){
-        return service.addQuarto(quarto);
+    public ResponseEntity<Quarto> adicionarQuarto(@RequestBody Quarto quarto) {
+
+        Quarto novoQuarto = service.addQuarto(quarto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(novoQuarto);  // Só para para retornar e verificar qeu foi criado o htttp/ mesmo
     }
 
     // modifcando os quartos
 
     @PutMapping("/{id}")
-    public Quarto atualizarQuarto(@PathVariable Long id, @RequestBody Quarto quarto){
-        return service.AtualizarQuarto(id, quarto);
+    public ResponseEntity<Quarto> atualizarQuarto(
+            @PathVariable Long id,
+            @RequestBody Quarto quarto) {
+
+        Quarto quartoAtualizado = service.AtualizarQuarto(id, quarto);
+
+        if (quartoAtualizado == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(quartoAtualizado);
     }
 
     //deletando quarto
@@ -70,7 +90,7 @@ public class QuartoController {
 
     // busca por tipo
     @GetMapping("/tipo")
-    public List<Quarto> obterQuartoPorTipo(Tipo tipo){
+    public List<Quarto> obterQuartoPorTipo(@RequestParam Tipo tipo) {
         return service.buscaPortipo(tipo);
     }
 
