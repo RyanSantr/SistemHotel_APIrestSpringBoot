@@ -7,6 +7,6 @@ public class PrecoPromo implements Preco {
 
     @Override
     public double calcular(Quarto quarto, int dias) {
-        return  quarto.getValorDiaria() * 0.79;
+        return  quarto.getValorDiaria() * 0.90;
     }
 }
