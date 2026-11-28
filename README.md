@@ -291,7 +291,7 @@ GET /quartos/1/preco?dias=5&tipoTarifa=PROMOCIONAL
 
 ### Versão original
 
-Importar o projeto Java em uma IDE, configurar o JDK 21 (versão indicada no `.classpath`) e executar `app.Main`. A versão original demonstra a filtragem de quartos no console; ainda não disponibiliza HTTP.
+Importar o projeto Java em uma IDE, configurar o JDK 21 (versão indicada no `.classpath`) e executar `br.edu.unespar.hotel.app`. A versão original demonstra a filtragem de quartos no console; ainda não disponibiliza HTTP.
 
 ### Versão Spring Boot (após a migração)
 

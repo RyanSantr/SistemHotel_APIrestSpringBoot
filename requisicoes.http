@@ -1,0 +1,197 @@
+# ==========================================
+# SISTEMA HOTEL - TESTES DA API REST  // usei o chat para organizar essa bomba de teste, a que eu fiz era uma zona tudo jogada aqui
+# ==========================================
+
+@baseUrl = http://localhost:8080
+
+
+# ==========================================
+# TESTES INICIAIS
+# ==========================================
+
+### Verificar funcionamento do Spring Boot
+GET {{baseUrl}}/teste
+
+### Testar conversão de objeto para JSON
+GET {{baseUrl}}/quarto
+
+
+# ==========================================
+# CRUD - CREATE
+# ==========================================
+
+### Cadastrar quarto
+POST {{baseUrl}}/quartos
+Content-Type: application/json
+
+{
+  "numero": 201,
+  "valorDiaria": 450,
+  "tipo": "COBERTURA",
+  "disponibilidade": "DISPONIVEL"
+}
+
+### CRUDE READ
+
+# ==========================================
+# CRUD - READ
+# ==========================================
+
+### Listar todos os quartos
+GET {{baseUrl}}/quartos
+
+### Buscar quarto ID 1
+GET {{baseUrl}}/quartos/1
+
+### Buscar quarto ID 2
+GET {{baseUrl}}/quartos/2
+
+### Buscar quarto cadastrado
+GET {{baseUrl}}/quartos/3
+
+### Buscar quarto inexistente
+GET {{baseUrl}}/quartos/99
+
+
+# ==========================================
+# CRUD - UPDATE
+# ==========================================
+
+### Atualizar quarto
+PUT {{baseUrl}}/quartos/1
+Content-Type: application/json
+
+{
+  "numero": 101,
+  "valorDiaria": 220,
+  "tipo": "DUPLO",
+  "disponibilidade": "DISPONIVEL"
+}
+
+### Verificar quarto atualizado
+GET {{baseUrl}}/quartos/1
+
+
+# ==========================================
+# CRUD - DELETE
+# ==========================================
+
+### Listar quartos antes da exclusão
+GET {{baseUrl}}/quartos
+
+### Excluir quarto existente - 204
+DELETE {{baseUrl}}/quartos/3
+
+### Verificar exclusão
+GET {{baseUrl}}/quartos
+
+### Excluir quarto inexistente - 404
+DELETE {{baseUrl}}/quartos/99
+
+
+# ==========================================
+# FILTRO POR TIPO
+# ==========================================
+
+### Buscar quartos DUPLO
+GET {{baseUrl}}/quartos/tipo?tipo=DUPLO
+
+### Buscar quartos SIMPLES
+GET {{baseUrl}}/quartos/tipo?tipo=SIMPLES
+
+### Buscar quartos COBERTURA
+GET {{baseUrl}}/quartos/tipo?tipo=COBERTURA
+
+### Testar tipo inválido - 400
+GET {{baseUrl}}/quartos/tipo?tipo=INVALIDO
+
+
+# ==========================================
+# DESAFIO 58 - DISPONIBILIDADE
+# ==========================================
+
+### Listar quartos disponíveis
+GET {{baseUrl}}/quartos/disponiveis
+
+### Alterar quarto para OCUPADO
+PUT {{baseUrl}}/quartos/1
+Content-Type: application/json
+
+{
+  "numero": 101,
+  "valorDiaria": 180.0,
+  "tipo": "SIMPLES",
+  "disponibilidade": "OCUPADO"
+}
+
+### Listar somente quartos disponíveis
+GET {{baseUrl}}/quartos/disponiveis
+
+### Verificar quarto ocupado
+GET {{baseUrl}}/quartos/1
+
+
+# ==========================================
+# DESAFIO 59 - FILTROS COMBINADOS
+# ==========================================
+
+### Consultar sem filtros
+GET {{baseUrl}}/quartos/consulta
+
+### Filtrar por tipo
+GET {{baseUrl}}/quartos/consulta?tipo=DUPLO
+
+### Filtrar pelo valor máximo
+GET {{baseUrl}}/quartos/consulta?valorMaximo=200
+
+### Filtrar por disponibilidade
+GET {{baseUrl}}/quartos/consulta?disponibilidade=DISPONIVEL
+
+### Filtrar quartos ocupados
+GET {{baseUrl}}/quartos/consulta?disponibilidade=OCUPADO
+
+### Combinar tipo e valor máximo
+GET {{baseUrl}}/quartos/consulta?tipo=DUPLO&valorMaximo=300
+
+### Combinar todos os três filtros
+GET {{baseUrl}}/quartos/consulta?tipo=DUPLO&valorMaximo=300&disponibilidade=DISPONIVEL
+
+### Testar consulta sem resultados
+GET {{baseUrl}}/quartos/consulta?tipo=DUPLO&valorMaximo=180
+
+### Testar parâmetro inválido - 400
+GET {{baseUrl}}/quartos/consulta?valorMaximo=abc
+
+
+# ==========================================
+# DESAFIO 60 - STRATEGY
+# ==========================================
+
+### Calcular preço normal
+GET {{baseUrl}}/quartos/1/preco?dias=5&tipoTarifa=NORMAL
+
+### Calcular preço promocional
+GET {{baseUrl}}/quartos/1/preco?dias=5&tipoTarifa=PROMOCIONAL
+
+### Testar quarto inexistente - 404
+GET {{baseUrl}}/quartos/99/preco?dias=5&tipoTarifa=NORMAL
+
+### Testar zero dias - 400
+GET {{baseUrl}}/quartos/1/preco?dias=0&tipoTarifa=NORMAL
+
+### Testar dias negativos - 400
+GET {{baseUrl}}/quartos/1/preco?dias=-5&tipoTarifa=NORMAL
+
+### Testar tarifa inválida - 400
+GET {{baseUrl}}/quartos/1/preco?dias=5&tipoTarifa=INVALIDA
+
+### Testar parâmetro obrigatório ausente - 400
+GET {{baseUrl}}/quartos/1/preco?dias=5
+
+
+# ==========================================
+# VERIFICAÇÃO FINAL
+# ==========================================
+
+### Listar todos os quartos restantes
+GET {{baseUrl}}/quartos

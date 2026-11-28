@@ -1,4 +1,4 @@
-package model;
+package br.edu.unespar.hotel.model;
 
 public class Hospede {
 	private String nome;

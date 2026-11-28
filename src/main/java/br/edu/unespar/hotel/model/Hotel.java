@@ -1,4 +1,4 @@
-package model;
+package br.edu.unespar.hotel.model;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,16 +38,10 @@ public class Hotel {
 		}
 	}
 	
-	public List<Quarto> 
+	public List<Quarto>
 		filtrar(Predicate<Quarto> criterio){
-		
-		//List<Quarto> resultado = new ArrayList<Quarto>();
-		
-		//for(Quarto q : this.quartos) {
-			//if(criterio.test(q)) {
-				//resultado.add(q);
-			//}
-		//}
+
+
 		
 		return quartos.stream().filter(criterio).toList();
 	}

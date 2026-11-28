@@ -1,8 +1,8 @@
-package utils;
+package br.edu.unespar.hotel.utils;
 
 import java.util.Comparator;
 
-import model.Quarto;
+import br.edu.unespar.hotel.model.Quarto;
 
 public class ComparadorPorPreco 
 	implements Comparator<Quarto> {

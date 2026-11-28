@@ -1,20 +1,9 @@
-package app;
+package br.edu.unespar.hotel.app;
 
-import java.util.List;
-import java.util.function.Predicate;
-
-import model.Disponibilidade;
-import model.FormaPagamento;
-import model.Hospede;
-import model.Hotel;
-import model.Quarto;
-import model.Reserva;
-import model.StatusReserva;
-import model.Tipo;
-import model.TipoHospede;
-import utils.ComparadorPorNumero;
-import utils.ComparadorPorPreco;
-import utils.FiltroPorDisponibilidade;
+import br.edu.unespar.hotel.model.Disponibilidade;
+import br.edu.unespar.hotel.model.Hotel;
+import br.edu.unespar.hotel.model.Quarto;
+import br.edu.unespar.hotel.model.Tipo;
 
 public class Main {
 

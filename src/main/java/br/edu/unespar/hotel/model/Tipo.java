@@ -1,4 +1,4 @@
-package model;
+package br.edu.unespar.hotel.model;
 
 public enum Tipo {
 	SIMPLES,
@@ -9,12 +9,12 @@ public enum Tipo {
 	
 	private int capacidade;
 
-	private Tipo(int capacidade) {
+	Tipo(int capacidade) {
 		this.capacidade = capacidade;
 	}
-	
-	private Tipo() {
-		
+
+	Tipo() {
+
 	}
 	
 	public int getCapacidade() {
